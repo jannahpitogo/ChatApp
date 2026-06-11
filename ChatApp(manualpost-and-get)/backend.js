@@ -17,7 +17,7 @@ app.get("/messages", (req, res) => {
   res.json(messages);
 });
 
-app.post("/newmessage", (req, res) => {
+function checkInput(req, res, next) {
   const { message, user } = req.body;
 
   if (!message || !user) {
@@ -29,6 +29,12 @@ app.post("/newmessage", (req, res) => {
     message,
     user,
   });
+
+  next();
+}
+
+app.post("/newmessage", checkInput, (req, res) => {
+  // const { message, user } = req.body;
   res.send("ok");
 });
 
